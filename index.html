@@ -153,70 +153,53 @@
 
     /* Hero */
     .hero {
-      padding: 56px 0 72px;
+      padding: 64px 0 76px;
       background: linear-gradient(180deg, #faf8f4 0%, #ffffff 100%);
       border-bottom: 1px solid var(--border);
     }
     .hero-top {
-      max-width: 880px;
-      margin-bottom: 34px;
+      max-width: 820px;
+      margin-bottom: 36px;
     }
     .hero h1 {
-      font-size: clamp(36px, 5vw, 58px);
+      font-size: clamp(36px, 4.8vw, 54px);
       font-weight: 800;
-      line-height: 1.07;
+      line-height: 1.08;
       letter-spacing: -0.03em;
       color: var(--forest);
     }
     .hero-sub {
-      font-size: clamp(18px, 2vw, 22px);
+      font-size: clamp(17px, 1.8vw, 20px);
       color: var(--muted);
       margin-top: 16px;
-      max-width: 740px;
-    }
-    .hero-pillars {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-top: 22px;
-    }
-    .pillar-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--terracotta);
-      background: var(--terracotta-soft);
-      padding: 6px 14px;
-      border-radius: 999px;
+      max-width: 680px;
+      line-height: 1.6;
     }
     .hero-ctas {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 26px;
+      margin-top: 28px;
     }
     .booth-banner {
-      margin-top: 24px;
-      background: var(--sage);
-      border: 1px solid rgba(20, 38, 33, 0.14);
-      border-left: 6px solid var(--terracotta);
+      margin-top: 20px;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--terracotta);
       border-radius: var(--radius-md);
-      padding: 18px 22px;
+      padding: 18px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
     }
-    .booth-banner strong { color: var(--forest); font-size: 16px; display: block; margin-bottom: 2px; }
-    .booth-banner span { color: var(--ink); font-size: 14.5px; }
+    .booth-banner strong { color: var(--forest); font-size: 15.5px; display: block; margin-bottom: 2px; }
+    .booth-banner span { color: var(--muted); font-size: 14.5px; }
     .booth-badge {
       background: var(--forest);
       color: #fff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -229,7 +212,7 @@
     .video-theatre {
       background: var(--forest);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-lg);
       color: var(--white);
     }
@@ -239,30 +222,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
-    }
-    .mode-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .mode-tab {
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .mode-tab:hover { background: rgba(255, 255, 255, 0.16); }
-    .mode-tab.active {
-      background: var(--terracotta);
-      border-color: var(--terracotta);
-      color: var(--white);
+      margin-bottom: 12px;
     }
     .video-frame {
       position: relative;
@@ -938,20 +898,14 @@
     <section class="hero">
       <div class="container">
         <div class="hero-top">
-          <div class="eyebrow">AI-Assisted RAD Framework / All Industries</div>
-          <h1>From spreadsheet to governed business application in weeks, not months.</h1>
+          <div class="eyebrow">Executive Briefing &bull; AI-Assisted RAD Framework</div>
+          <h1>From spreadsheet to governed enterprise application in 4–6 weeks.</h1>
           <p class="hero-sub">
-            Built for CXOs who need faster ROI and IT Heads who demand governance, auditability, dummy-data safety, and full source-code ownership.
+            Faster delivery, ~40% lower development cost, and 100% IP ownership—with enterprise AI inside your environment and zero per-user platform fees.
           </p>
-          <div class="hero-pillars">
-            <span class="pillar-chip">Faster Delivery</span>
-            <span class="pillar-chip">Lower Cost</span>
-            <span class="pillar-chip">Full Ownership</span>
-          </div>
           <div class="hero-ctas">
-            <button class="btn btn-primary" data-open-modal>Book a Consultation</button>
-            <a class="btn btn-secondary" href="mailto:adarsh.patel@rustystick.com?subject=RAD%20Consultation%20Request">Email adarsh.patel@rustystick.com</a>
-            <a class="btn btn-secondary" href="./Rustystick_AI_Assisted_RAD_Framework_Case_Study.pdf" download>Download Case Study PDF</a>
+            <button class="btn btn-primary" data-open-modal>Book Consultation</button>
+            <a class="btn btn-secondary" href="./Rustystick_AI_Assisted_RAD_Framework_Case_Study.pdf" download>Download Case Study</a>
           </div>
         </div>
 
@@ -1328,34 +1282,27 @@
     <div class="modal">
       <button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
       <h3 id="modalTitle">Book a Consultation</h3>
-      <p class="sub">Send your consultation request directly to <a href="mailto:adarsh.patel@rustystick.com" style="color:var(--terracotta); font-weight:700;">adarsh.patel@rustystick.com</a>, or talk to a booth member for a live demo of how the RAD process works.</p>
+      <p class="sub">Enter your details to send a consultation request to <strong>adarsh.patel@rustystick.com</strong>, or talk to a booth member for a live demo.</p>
       <form class="form-grid" id="callForm">
         <div class="field">
-          <label for="fName">Your Name &amp; Role</label>
-          <input id="fName" type="text" placeholder="e.g., Priya Nair, VP Operations / CIO" required />
+          <label for="fName">Name</label>
+          <input id="fName" type="text" placeholder="e.g., Priya Nair" required />
         </div>
         <div class="field">
-          <label for="fCompany">Company</label>
+          <label for="fRole">Role</label>
+          <input id="fRole" type="text" placeholder="e.g., CEO, CFO, CIO, VP Operations" required />
+        </div>
+        <div class="field">
+          <label for="fEmail">Email Address</label>
+          <input id="fEmail" type="email" placeholder="e.g., priya.nair@company.com" required />
+        </div>
+        <div class="field">
+          <label for="fCompany">Company Name</label>
           <input id="fCompany" type="text" placeholder="e.g., Acme Logistics" required />
         </div>
-        <div class="field">
-          <label for="fProcess">Target Process / Spreadsheet</label>
-          <select id="fProcess">
-            <option>Vendor Onboarding Portal</option>
-            <option>Sales Management Portal</option>
-            <option>Excel-to-App Workflow</option>
-            <option>Vendor Invoicing / Order Management</option>
-            <option>Employee Lifecycle / Customer Onboarding</option>
-            <option>Other Operational Process</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="fNotes">Key Priorities (Optional)</label>
-          <textarea id="fNotes" rows="2" placeholder="Audit trail requirements, target go-live window, or environment notes"></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Send Email to adarsh.patel@rustystick.com</button>
-        <button type="button" class="btn btn-secondary" id="copyBriefBtn" style="width:100%;">Copy Brief to Clipboard</button>
-        <div class="toast" id="copyToast">Consultation brief copied to clipboard.</div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Book Consultation</button>
+        <button type="button" class="btn btn-secondary" id="copyBriefBtn" style="width:100%;">Copy Details</button>
+        <div class="toast" id="copyToast">Consultation details copied to clipboard.</div>
       </form>
     </div>
   </div>
@@ -1535,10 +1482,10 @@
 
     function buildBriefText() {
       const name = document.getElementById("fName").value.trim() || "Executive Stakeholder";
+      const role = document.getElementById("fRole").value.trim() || "CXO / IT Leader";
+      const email = document.getElementById("fEmail").value.trim() || "Not provided";
       const company = document.getElementById("fCompany").value.trim() || "Enterprise Team";
-      const process = document.getElementById("fProcess").value;
-      const notes = document.getElementById("fNotes").value.trim() || "Looking to explore a 4-6 week delivery timeline.";
-      return `Consultation Request — RustyStick AI-Assisted RAD Framework\n\nName & Role: ${name}\nCompany: ${company}\nTarget Process: ${process}\nNotes: ${notes}`;
+      return `Consultation Request — RustyStick AI-Assisted RAD Framework\n\nName: ${name}\nRole: ${role}\nEmail Address: ${email}\nCompany Name: ${company}`;
     }
 
     callForm.onsubmit = (e) => {
