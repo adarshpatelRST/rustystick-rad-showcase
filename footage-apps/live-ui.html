@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rustystick RAD — Live Governed UI Preview (Dummy Data)</title>
+  <style>
+    :root {
+      --forest: #142621;
+      --sand: #F5F2EB;
+      --terracotta: #C85028;
+      --sage: #EBF1EE;
+      --ink: #1A2220;
+      --muted: #5A6562;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Segoe UI", sans-serif;
+      background: #F7F6F2;
+      color: var(--ink);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .topbar {
+      background: var(--forest);
+      color: #fff;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 18px; }
+    .badge {
+      background: rgba(200, 80, 40, 0.22);
+      border: 1px solid #ff9e7d;
+      color: #ffd3c4;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+    .badge.green {
+      background: rgba(68, 196, 132, 0.18);
+      border-color: #6ee7a8;
+      color: #b7f7d4;
+    }
+    .main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 22px;
+      padding: 22px 28px;
+      overflow: hidden;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid rgba(20, 38, 33, 0.1);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    .pills { display: flex; gap: 8px; }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--sand);
+      border: 1px solid rgba(20, 38, 33, 0.1);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--forest); color: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 2px solid var(--sand);
+    }
+    td {
+      padding: 13px 12px;
+      border-bottom: 1px solid #efece6;
+      cursor: pointer;
+    }
+    tr:hover td { background: #faf8f4; }
+    tr.selected td { background: var(--sage); font-weight: 600; }
+    .status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status.approved { background: #dcfce7; color: #166534; }
+    .status.review { background: #fef3c7; color: #92400e; }
+    .status.pending { background: #fee2e2; color: #991b1b; }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e7e5df;
+      margin-bottom: 16px;
+    }
+    .btn-approve {
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .audit-list { display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+    .audit-item {
+      background: var(--sand);
+      border-left: 4px solid var(--terracotta);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    .audit-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .phase-bar {
+      background: var(--sage);
+      padding: 10px 28px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <span>Governed Operations Portal</span>
+      <span class="badge">BUILT ON DUMMY DATA</span>
+      <span class="badge green">AUDIT TRAIL ACTIVE</span>
+    </div>
+    <div style="font-size: 13px; opacity: 0.85;">Phase 2: See It First • Live Working UI (Days 5-7)</div>
+  </div>
+  <div class="phase-bar">
+    <span>Role: Operations Approver &bull; Version Control: main@48b2c1a</span>
+    <span>UI Sign-off Gate Ready</span>
+  </div>
+  <div class="main">
+    <div class="card">
+      <div class="toolbar">
+        <h2 style="font-size: 20px; color: var(--forest);">Requests Queue (Sandbox Dummy Records)</h2>
+        <div class="pills">
+          <button class="pill active" data-filter="all">All (6)</button>
+          <button class="pill" data-filter="review">In Review</button>
+          <button class="pill" data-filter="approved">Approved</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Record ID</th><th>Entity (Dummy)</th><th>Owner</th><th>Stage</th><th>Updated</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="drawer-head">
+        <div>
+          <div style="font-size: 12px; font-weight: 700; color: var(--terracotta); text-transform: uppercase;">Immutable Audit Trail</div>
+          <h3 id="detailTitle" style="font-size: 20px; color: var(--forest); margin-top: 2px;">REQ-402 • Northstar Demo Corp</h3>
+        </div>
+        <button class="btn-approve" id="approveBtn">Approve &amp; Log</button>
+      </div>
+      <div class="audit-list" id="auditList"></div>
+    </div>
+  </div>
+  <script>
+    const records = [
+      { id: "REQ-401", name: "Apex Demo Logistics", owner: "A. Mehta", status: "approved", updated: "Today, 10:14",
+        logs: [{ msg: "Status changed: In Review -> Approved", by: "A. Mehta (Approver) • 10:14 IST" }, { msg: "KYC Tax ID verified against schema", by: "System Validation • 09:50 IST" }] },
+      { id: "REQ-402", name: "Northstar Demo Corp", owner: "R. Kapoor", status: "review", updated: "Today, 11:02",
+        logs: [{ msg: "Compliance checklist submitted (4/4 items)", by: "R. Kapoor (Ops Lead) • 11:02 IST" }, { msg: "Bank routing format validated", by: "Policy Engine • 10:41 IST" }, { msg: "Record created in Dummy Sandbox", by: "Intake Form • 09:15 IST" }] },
+      { id: "REQ-403", name: "Meridian Sample Supplies", owner: "S. Iyer", status: "pending", updated: "Yesterday",
+        logs: [{ msg: "Flagged missing SLA addendum", by: "S. Iyer (Procurement) • Yesterday" }] },
+      { id: "REQ-404", name: "Crestline Test Freight", owner: "A. Mehta", status: "review", updated: "Yesterday",
+        logs: [{ msg: "Rate card uploaded & versioned (v2)", by: "A. Mehta • Yesterday" }] },
+      { id: "REQ-405", name: "Beacon Sample Holdings", owner: "P. Nair", status: "approved", updated: "2 days ago",
+        logs: [{ msg: "Final UAT sign-off recorded", by: "P. Nair • 2 days ago" }] },
+      { id: "REQ-406", name: "Silveroak Dummy Packaging", owner: "R. Kapoor", status: "review", updated: "2 days ago",
+        logs: [{ msg: "Assigned to Risk Reviewer", by: "Workflow Rule #12 • 2 days ago" }] }
+    ];
+
+    let selectedId = "REQ-402";
+    let filter = "all";
+
+    function render() {
+      const tbody = document.getElementById("rows");
+      tbody.innerHTML = "";
+      records
+        .filter((r) => filter === "all" || r.status === filter)
+        .forEach((r) => {
+          const tr = document.createElement("tr");
+          if (r.id === selectedId) tr.className = "selected";
+          const label = r.status === "approved" ? "Approved" : r.status === "review" ? "In Review" : "Action Needed";
+          tr.innerHTML = `<td><strong>${r.id}</strong></td><td>${r.name}</td><td>${r.owner}</td><td><span class="status ${r.status}">${label}</span></td><td>${r.updated}</td>`;
+          tr.onclick = () => { selectedId = r.id; render(); };
+          tbody.appendChild(tr);
+        });
+
+      const cur = records.find((r) => r.id === selectedId) || records[0];
+      document.getElementById("detailTitle").textContent = `${cur.id} • ${cur.name}`;
+      const list = document.getElementById("auditList");
+      list.innerHTML = cur.logs
+        .map((l) => `<div class="audit-item"><div><strong>${l.msg}</strong></div><div class="audit-meta">${l.by}</div></div>`)
+        .join("");
+    }
+
+    document.querySelectorAll(".pill").forEach((p) => {
+      p.onclick = () => {
+        document.querySelectorAll(".pill").forEach((x) => x.classList.remove("active"));
+        p.classList.add("active");
+        filter = p.dataset.filter;
+        render();
+      };
+    });
+
+    document.getElementById("approveBtn").onclick = () => {
+      const cur = records.find((r) => r.id === selectedId);
+      if (!cur) return;
+      cur.status = "approved";
+      cur.updated = "Just now";
+      cur.logs.unshift({ msg: "Status changed: In Review -> Approved (Sign-off Logged)", by: "IT Approver • Just now" });
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>

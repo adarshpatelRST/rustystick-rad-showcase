@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vendor_Onboarding_Master_FINAL_v14.xlsx</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Calibri", "Segoe UI", sans-serif;
+      background: #f3f2f1;
+      color: #201f1e;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-size: 15px;
+    }
+    .titlebar {
+      background: #107c41;
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .ribbon {
+      background: #ffffff;
+      border-bottom: 1px solid #d2d0ce;
+      padding: 8px 20px;
+      display: flex;
+      gap: 22px;
+      font-size: 13px;
+      color: #484644;
+    }
+    .ribbon span.active { color: #107c41; font-weight: 700; border-bottom: 2px solid #107c41; padding-bottom: 4px; }
+    .formula-bar {
+      background: #fff;
+      border-bottom: 1px solid #d2d0ce;
+      padding: 7px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+    }
+    .cell-ref {
+      background: #faf9f8;
+      border: 1px solid #c8c6c4;
+      padding: 3px 12px;
+      min-width: 72px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .fx { color: #605e5c; font-style: italic; }
+    .formula-input { flex: 1; color: #323130; }
+    .grid-wrap { flex: 1; overflow: auto; background: #fff; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+    th, td {
+      border: 1px solid #e1dfdd;
+      padding: 8px 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    th {
+      background: #f3f2f1;
+      color: #605e5c;
+      font-weight: 600;
+      text-align: center;
+      font-size: 13px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    td.rownum {
+      width: 44px;
+      text-align: center;
+      background: #f3f2f1;
+      color: #605e5c;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    tr.header-row td:not(.rownum) {
+      background: #217346;
+      color: #fff;
+      font-weight: 700;
+    }
+    td.err { background: #fde7e9; color: #a4262c; font-weight: 700; }
+    td.warn { background: #fff4ce; color: #795e00; font-weight: 600; }
+    td.ok { background: #dff6dd; color: #107c10; font-weight: 600; }
+    td.selected { outline: 2.5px solid #107c41; outline-offset: -2px; background: #f3faf5; }
+    .sheet-tabs {
+      background: #f3f2f1;
+      border-top: 1px solid #d2d0ce;
+      padding: 6px 16px;
+      display: flex;
+      gap: 6px;
+      font-size: 13px;
+    }
+    .tab {
+      padding: 6px 16px;
+      background: #e1dfdd;
+      border-radius: 4px 4px 0 0;
+      cursor: pointer;
+      color: #323130;
+    }
+    .tab.active { background: #fff; color: #107c41; font-weight: 700; border-bottom: 3px solid #107c41; }
+    .warning-banner {
+      background: #fff4ce;
+      border-bottom: 1px solid #e3c25b;
+      color: #5c4500;
+      padding: 7px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <span>Vendor_Onboarding_Master_FINAL_v14_RajeshEdit.xlsx — Read-Only (Locked by Another User)</span>
+    <span>Local File • No Version History</span>
+  </div>
+  <div class="ribbon">
+    <span>File</span><span class="active">Home</span><span>Insert</span><span>Formulas</span><span>Data</span><span>Review</span><span>View</span>
+  </div>
+  <div class="warning-banner">
+    <span>SECURITY WARNING: External links &amp; manual macros disabled. Audit trail unavailable for file-based changes.</span>
+    <span>Last saved: 3 days ago on Desktop</span>
+  </div>
+  <div class="formula-bar">
+    <div class="cell-ref" id="cellRef">G6</div>
+    <div class="fx">fx</div>
+    <div class="formula-input" id="formulaInput">=VLOOKUP(A6,'Backup_OLD_2025'!$A$2:$H$94,5,FALSE)</div>
+  </div>
+  <div class="grid-wrap" id="gridWrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:44px"></th>
+          <th style="width:110px">A</th>
+          <th style="width:210px">B</th>
+          <th style="width:160px">C</th>
+          <th style="width:140px">D</th>
+          <th style="width:140px">E</th>
+          <th style="width:170px">F</th>
+          <th style="width:170px">G</th>
+          <th style="width:180px">H</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <div class="sheet-tabs">
+    <div class="tab active" data-sheet="main">Vendors_2026_NEW</div>
+    <div class="tab" data-sheet="old">Backup_OLD_2025</div>
+    <div class="tab" data-sheet="dups">COPY_Check_Later</div>
+    <div class="tab" data-sheet="notes">Ask_Suresh_Before_Edit</div>
+  </div>
+  <script>
+    const rows = [
+      ["Vendor ID", "Vendor Name", "Category", "Owner", "Status", "KYC Docs", "Linked Formula", "Last Changed??"],
+      ["VND-101", "Apex Industrial Co.", "Logistics", "R. Sharma", "Pending?", "Missing PAN", "Verified", "Who edited??"],
+      ["VND-102", "Northstar Supplies", "Packaging", "Unassigned", "HOLD", "Email attachment", "#REF!", "14-Nov (manual)"],
+      ["VND-103", "Meridian Tech Ltd", "IT Hardware", "P. Verma", "Approved", "On Priya Desktop", "48,500", "Unknown"],
+      ["VND-104", "Crestline Freight", "Freight", "R. Sharma", "In Review", "Pending GST", "#N/A", "Ask finance"],
+      ["VND-105", "Beacon Raw Materials", "Chemicals", "K. Nair", "HOLD", "Duplicate entry", "Check sheet 2", "Overwritten?"],
+      ["VND-106", "Silveroak Packaging", "Packaging", "Unassigned", "Stuck (4 wks)", "Expired cert", "#VALUE!", "No log"],
+      ["VND-107", "Horizon Logistics", "Logistics", "P. Verma", "Pending?", "WhatsApp PDF", "92,000", "Unknown"],
+      ["VND-108", "Vanguard Components", "Manufacturing", "R. Sharma", "Approved??", "Check email", "#REF!", "11-Nov"],
+      ["VND-109", "Summit Cold Chain", "Cold Storage", "Unassigned", "New", "Not uploaded", "0", "Manual edit"],
+      ["VND-110", "Atlas Metalworks", "Raw Steel", "K. Nair", "In Review", "Waiting signoff", "#N/A", "Who changed?"],
+      ["VND-111", "Delta Print & Pack", "Packaging", "P. Verma", "HOLD", "Wrong bank acct", "#REF!", "18-Nov"],
+      ["VND-112", "Zenith Couriers", "Logistics", "R. Sharma", "Pending?", "Email thread", "15,200", "Ask Suresh"],
+      ["VND-113", "Orion Industrial", "Maintenance", "Unassigned", "Stuck (6 wks)", "Missing KYC", "#VALUE!", "Unknown"],
+      ["VND-114", "Kestrel Polymers", "Materials", "K. Nair", "In Review", "Old template", "#N/A", "No audit trail"]
+    ];
+
+    const tbody = document.getElementById("tbody");
+    function render(dataRows) {
+      tbody.innerHTML = "";
+      dataRows.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+        if (idx === 0) tr.className = "header-row";
+        const num = document.createElement("td");
+        num.className = "rownum";
+        num.textContent = idx + 1;
+        tr.appendChild(num);
+        r.forEach((val, colIdx) => {
+          const td = document.createElement("td");
+          td.textContent = val;
+          if (idx > 0) {
+            if (val.startsWith("#") || val.includes("Stuck") || val.includes("Wrong")) td.classList.add("err");
+            else if (val.includes("?") || val.includes("HOLD") || val.includes("Missing") || val.includes("Unassigned")) td.classList.add("warn");
+            else if (val === "Approved" || val === "Verified") td.classList.add("ok");
+            if (idx === 5 && colIdx === 6) td.classList.add("selected");
+          }
+          td.onclick = () => {
+            document.querySelectorAll("td.selected").forEach((c) => c.classList.remove("selected"));
+            td.classList.add("selected");
+            document.getElementById("cellRef").textContent = `${String.fromCharCode(65 + colIdx)}${idx + 1}`;
+            document.getElementById("formulaInput").textContent = val.startsWith("#")
+              ? `=VLOOKUP(A${idx + 1},'Backup_OLD_2025'!$A$2:$H$94,5,FALSE)`
+              : val;
+          };
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+    render(rows);
+
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.onclick = () => {
+        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        if (t.dataset.sheet === "old") render([rows[0], ...rows.slice(5, 12)]);
+        else render(rows);
+      };
+    });
+  </script>
+</body>
+</html>

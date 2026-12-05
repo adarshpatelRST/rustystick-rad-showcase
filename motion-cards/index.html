@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rustystick AI-Assisted RAD Framework — Option B Motion Stage</title>
+  <style>
+    :root {
+      --forest: #142621;
+      --forest-deep: #0e1b17;
+      --sand: #F5F2EB;
+      --sand-card: #EFECE4;
+      --terracotta: #C85028;
+      --terracotta-soft: #F7E5DD;
+      --sage: #EBF1EE;
+      --white: #FFFFFF;
+      --ink: #1A2220;
+      --muted: #5A6562;
+      --border: rgba(20, 38, 33, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0b110f;
+      color: var(--ink);
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.clean-mode { justify-content: flex-start; align-items: flex-start; overflow: hidden; }
+    body.clean-mode .hud { display: none !important; }
+    body.clean-mode .stage-wrap {
+      width: 1920px;
+      height: 1080px;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    body.overlay-mode #stage { background: transparent !important; }
+    body.overlay-mode .scene { background: transparent !important; }
+
+    .hud {
+      width: min(1280px, 96vw);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      margin: 12px 0 8px;
+      background: #161f1c;
+      color: #e6ece9;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .hud-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .hud button {
+      background: #24332e;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+    .hud button:hover { background: #31453e; }
+    .hud button.primary { background: var(--terracotta); border-color: var(--terracotta); }
+    .hud button.active { background: #e6ece9; color: var(--forest); }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(200, 80, 40, 0.2);
+      color: #ffab8e;
+      border: 1px solid rgba(200, 80, 40, 0.45);
+    }
+    .status-pill.locked {
+      background: rgba(58, 173, 114, 0.18);
+      color: #8ee5b6;
+      border-color: rgba(58, 173, 114, 0.4);
+    }
+
+    .stage-wrap {
+      width: min(1280px, 96vw);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    #stage {
+      width: 1920px;
+      height: 1080px;
+      transform-origin: top left;
+      position: relative;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      padding: 72px 96px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--white);
+    }
+    .scene.active { display: flex; }
+    .scene.dark { background: var(--forest); color: var(--white); }
+
+    .eyebrow {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 76px;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+    h2 {
+      font-size: 62px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--forest);
+    }
+    .scene.dark h2 { color: var(--white); }
+
+    .subtitle {
+      font-size: 30px;
+      color: var(--muted);
+      margin-top: 16px;
+      font-weight: 500;
+    }
+    .scene.dark .subtitle { color: rgba(255,255,255,0.78); }
+
+    /* Animation primitives */
+    .anim {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .scene.active .anim.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Real capture slot (Zero mockups) */
+    .capture-slot {
+      position: relative;
+      background: #101916;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d7e2de;
+    }
+    .capture-slot video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #101916;
+      display: none;
+    }
+    .capture-slot.has-video video { display: block; }
+    .capture-slot.has-video .capture-placeholder { display: none; }
+
+    .capture-placeholder {
+      text-align: center;
+      padding: 32px;
+      border: 2px dashed rgba(200, 80, 40, 0.55);
+      border-radius: 14px;
+      margin: 24px;
+      background: rgba(20, 38, 33, 0.72);
+    }
+    .capture-placeholder .tag {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .capture-placeholder .file {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .capture-placeholder .hint {
+      font-size: 19px;
+      color: rgba(255,255,255,0.72);
+    }
+
+    /* Scene 1 */
+    .s1-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      flex: 1;
+      align-items: center;
+    }
+    .hero-kpis {
+      background: var(--forest);
+      color: #fff;
+      border-radius: 22px;
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .kpi-val { font-size: 56px; font-weight: 800; line-height: 1; color: #fff; }
+    .kpi-lbl { font-size: 19px; color: rgba(255,255,255,0.75); margin-top: 10px; line-height: 1.3; }
+    .hero-strip {
+      border-top: 1px solid rgba(255,255,255,0.16);
+      padding-top: 22px;
+      font-size: 25px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Scene 2 */
+    .s2-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 24px; }
+    .sand-card {
+      background: var(--sand);
+      border-radius: 18px;
+      padding: 34px;
+      border: 1px solid var(--border);
+    }
+    .sand-card h3 { font-size: 30px; font-weight: 800; color: var(--forest); margin-bottom: 12px; }
+    .sand-card p { font-size: 23px; color: var(--muted); line-height: 1.4; }
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr 110px 1fr;
+      align-items: center;
+      margin-top: 32px;
+    }
+    .ba-box {
+      border-radius: 20px;
+      padding: 38px 44px;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+    .ba-before { background: var(--sand); color: var(--ink); }
+    .ba-after { background: var(--forest); color: #fff; }
+    .ba-arrows {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      color: var(--terracotta);
+      font-size: 40px;
+      font-weight: 900;
+    }
+
+    /* Scene 3 */
+    .s3-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; align-items: stretch; margin-top: 24px; }
+    .phase-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .phase-card {
+      background: var(--sand);
+      border-radius: 18px;
+      padding: 28px 30px;
+      border-left: 7px solid var(--terracotta);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .phase-num {
+      display: inline-flex;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .phase-card h3 { font-size: 30px; font-weight: 800; color: var(--forest); }
+    .phase-days { font-size: 16px; font-weight: 800; letter-spacing: 0.1em; color: var(--terracotta); margin: 6px 0 10px; }
+    .phase-desc { font-size: 21px; color: var(--muted); line-height: 1.38; }
+    .signoff-badge {
+      margin-top: 14px;
+      display: inline-block;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--forest);
+      background: var(--sage);
+      padding: 7px 14px;
+      border-radius: 8px;
+      align-self: flex-start;
+    }
+
+    /* Scene 4 */
+    .s4-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; flex: 1; margin-top: 24px; }
+    .trust-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .trust-row {
+      background: var(--sand);
+      border-radius: 16px;
+      padding: 28px 34px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+    .trust-title { font-size: 28px; font-weight: 800; color: var(--forest); border-right: 2px solid var(--border); padding-right: 20px; }
+    .trust-desc { font-size: 23px; color: var(--ink); line-height: 1.35; }
+    .hitl-panel {
+      background: var(--sage);
+      border-radius: 22px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+    .hitl-panel h3 { font-size: 34px; font-weight: 800; color: var(--forest); }
+    .hitl-item { font-size: 24px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 16px; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--terracotta); flex-shrink: 0; }
+
+    /* Scene 5 */
+    .s5-captures { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; flex: 1; margin-top: 24px; }
+    .portal-col { display: flex; flex-direction: column; gap: 18px; }
+    .portal-col .capture-slot { flex: 1; }
+    .portal-stat {
+      background: var(--sand);
+      border-radius: 16px;
+      padding: 24px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .portal-stat h3 { font-size: 28px; font-weight: 800; color: var(--forest); }
+    .portal-stat p { font-size: 20px; color: var(--muted); margin-top: 4px; }
+    .speed-badge { font-size: 46px; font-weight: 800; color: var(--terracotta); text-align: right; line-height: 1; }
+    .speed-badge span { display: block; font-size: 18px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+    .also-bar {
+      background: var(--forest);
+      color: #fff;
+      border-radius: 14px;
+      padding: 20px 32px;
+      font-size: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .also-bar strong { color: #ffab8e; letter-spacing: 0.08em; text-transform: uppercase; font-size: 16px; }
+
+    /* Scene 6 */
+    .s6-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
+    .val-card {
+      border-radius: 20px;
+      padding: 42px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .val-card.peach { background: var(--terracotta-soft); }
+    .val-card.sand { background: var(--sand); }
+    .val-card.dark { background: var(--forest); color: #fff; }
+    .val-big { font-size: 68px; font-weight: 800; color: var(--terracotta); line-height: 1; }
+    .val-title { font-size: 32px; font-weight: 800; color: var(--forest); }
+    .val-card.dark .val-title { color: #fff; font-size: 36px; }
+    .val-sub { font-size: 23px; color: var(--muted); }
+    .val-card.dark .val-sub { color: rgba(255,255,255,0.8); }
+    .wedge-banner {
+      margin-top: 32px;
+      padding: 28px 36px;
+      border-left: 8px solid var(--terracotta);
+      background: var(--sand);
+      border-radius: 12px;
+      font-size: 36px;
+      font-weight: 800;
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    /* Scene 7 */
+    .s7-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 32px;
+    }
+    .cta-pill {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 30px;
+      font-weight: 800;
+      padding: 22px 42px;
+      border-radius: 14px;
+      align-self: flex-start;
+    }
+    .contact-row {
+      display: flex;
+      gap: 48px;
+      font-size: 28px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.88);
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 28px;
+    }
+    .contact-row span.accent { color: #ffab8e; }
+
+    .footer-brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+    .scene.dark .footer-brand {
+      color: rgba(255,255,255,0.6);
+      border-top-color: rgba(255,255,255,0.15);
+    }
+
+    /* Live captions bar (optional) */
+    .caption-bar {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 78%;
+      background: rgba(14, 27, 23, 0.9);
+      color: #fff;
+      font-size: 26px;
+      line-height: 1.35;
+      padding: 12px 26px;
+      border-radius: 10px;
+      text-align: center;
+      display: none;
+      z-index: 20;
+    }
+    .caption-bar.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="hud-group">
+      <button class="primary" id="btnPlayAll">Play Sequence (Audio-Synced)</button>
+      <button id="btnStop">Stop</button>
+      <span id="statusPill" class="status-pill">LOADING MANIFEST...</span>
+      <span id="clockLabel" style="font-family: monospace; font-size: 12.5px; opacity: 0.85;">00.0s / 00.0s</span>
+    </div>
+    <div class="hud-group" id="sceneButtons"></div>
+    <div class="hud-group">
+      <button id="btnCaptions">Captions: OFF</button>
+      <button id="btnOverlay">Overlay Mode</button>
+      <button id="btnClean">Hide HUD (?clean=1)</button>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <div id="stage">
+      <!-- SCENE 01 -->
+      <section class="scene" data-scene="01">
+        <div>
+          <div class="eyebrow anim">AI-Assisted RAD Framework / All Industries</div>
+          <h1 class="anim" style="color: var(--forest);">Rustystick's AI-Assisted RAD Framework</h1>
+          <p class="subtitle anim">From spreadsheet to governed business application in weeks, not months</p>
+        </div>
+        <div class="s1-grid">
+          <div class="capture-slot anim" style="height: 520px;">
+            <video preload="auto" src="../footage/clip_01_spreadsheet.mp4" muted loop playsinline onloadeddata="this.parentElement.classList.add('has-video')"></video>
+            <div class="capture-placeholder">
+              <div class="tag">Real Screen Capture Slot — No Mockup</div>
+              <div class="file">footage/clip_01_spreadsheet.mp4</div>
+              <div class="hint">Drop a real multi-tab operational Excel recording here</div>
+            </div>
+          </div>
+          <div class="hero-kpis anim">
+            <div class="kpi-row">
+              <div><div class="kpi-val">4-6</div><div class="kpi-lbl">weeks, idea to live app</div></div>
+              <div><div class="kpi-val">100+</div><div class="kpi-lbl">applications delivered</div></div>
+              <div><div class="kpi-val">40+</div><div class="kpi-lbl">trained practitioners</div></div>
+            </div>
+            <div class="hero-strip">Faster Delivery &nbsp;|&nbsp; Lower Cost &nbsp;|&nbsp; Full Ownership</div>
+            <div style="font-size: 22px; color: #ffab8e; font-weight: 700;">One framework. Any process. Live in weeks.</div>
+          </div>
+        </div>
+        <div class="footer-brand"><span>RustyStick Technologies</span><span>01 / Hook</span></div>
+      </section>
+
+      <!-- SCENE 02 -->
+      <section class="scene" data-scene="02">
+        <div>
+          <div class="eyebrow anim">01 / The Challenge</div>
+          <h2 class="anim">What needed to change</h2>
+        </div>
+        <div>
+          <div class="s2-cards">
+            <div class="sand-card anim"><h3>Slow delivery</h3><p>Even small applications took 2-3 months to build.</p></div>
+            <div class="sand-card anim"><h3>No audit trail</h3><p>Who changed what, and when, was unknown.</p></div>
+            <div class="sand-card anim"><h3>Key-person dependency</h3><p>Operations rested on files and individuals.</p></div>
+          </div>
+          <div class="before-after">
+            <div class="ba-box ba-before anim">
+              <div class="eyebrow" style="font-size:15px; margin-bottom:8px;">Before</div>
+              <div>&minus; Excel-based operations</div>
+              <div>&minus; No audit trail or visibility</div>
+              <div>&minus; 2-3 months to build</div>
+            </div>
+            <div class="ba-arrows anim"><span>&rarr;</span><span>&rarr;</span><span>&rarr;</span></div>
+            <div class="ba-box ba-after anim">
+              <div class="eyebrow" style="font-size:15px; margin-bottom:8px; color:#8ee5b6;">After</div>
+              <div>&#10003; Governed application</div>
+              <div>&#10003; Full audit and visibility</div>
+              <div>&#10003; Live in 4-6 weeks</div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-brand"><span>RustyStick Technologies</span><span>02 / The Challenge</span></div>
+      </section>
+
+      <!-- SCENE 03 -->
+      <section class="scene" data-scene="03">
+        <div>
+          <div class="eyebrow anim">02 / The Framework</div>
+          <h2 class="anim">Four phases, four sign-offs</h2>
+        </div>
+        <div class="s3-layout">
+          <div class="phase-list">
+            <div class="phase-card anim">
+              <div><div class="phase-num">01</div><h3>Discover</h3><div class="phase-days">DAYS 1-4</div><div class="phase-desc">Two discovery calls and a clarification call. AI-assisted 2-3 page BRD.</div></div>
+              <div class="signoff-badge">BRD sign-off</div>
+            </div>
+            <div class="phase-card anim" style="background: var(--terracotta-soft);">
+              <div><div class="phase-num">02</div><h3>See it first</h3><div class="phase-days">DAYS 5-7</div><div class="phase-desc">A working LIVE UI is shown before any build begins.</div></div>
+              <div class="signoff-badge">UI sign-off</div>
+            </div>
+            <div class="phase-card anim">
+              <div><div class="phase-num">03</div><h3>Build</h3><div class="phase-days">2-4 WEEKS</div><div class="phase-desc">Built to approved scope. Every change reviewed in version control.</div></div>
+              <div class="signoff-badge">Code review</div>
+            </div>
+            <div class="phase-card anim">
+              <div><div class="phase-num">04</div><h3>Launch</h3><div class="phase-days">FINAL WEEK</div><div class="phase-desc">QA, user acceptance testing and production release.</div></div>
+              <div class="signoff-badge">UAT sign-off</div>
+            </div>
+          </div>
+          <div class="capture-slot anim">
+            <video preload="auto" src="../footage/clip_02_live_ui.mp4" muted loop playsinline onloadeddata="this.parentElement.classList.add('has-video')"></video>
+            <div class="capture-placeholder">
+              <div class="tag">Phase 2 Real Live UI — No Mockup</div>
+              <div class="file">footage/clip_02_live_ui.mp4</div>
+              <div class="hint">Drop a real screen capture of a working LIVE UI (dummy data)</div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-brand"><span>RustyStick Technologies</span><span>03 / Four Phases</span></div>
+      </section>
+
+      <!-- SCENE 04 -->
+      <section class="scene" data-scene="04">
+        <div>
+          <div class="eyebrow anim">03 / Enterprise Trust</div>
+          <h2 class="anim">Built for enterprise trust</h2>
+        </div>
+        <div class="s4-layout">
+          <div class="trust-stack">
+            <div class="trust-row anim"><div class="trust-title">You own it</div><div class="trust-desc">All intellectual property in the application, including code and deliverables, belongs to the client.</div></div>
+            <div class="trust-row anim"><div class="trust-title">Data safety</div><div class="trust-desc">Built entirely on dummy data. Your real data is plugged in only at the end.</div></div>
+            <div class="trust-row anim"><div class="trust-title">Enterprise AI</div><div class="trust-desc">Licensed enterprise AI only, run within your own environment.</div></div>
+            <div class="trust-row anim"><div class="trust-title">Smaller pod</div><div class="trust-desc">1 part-time architect/manager, 2 developers, 1 QA, versus ~8 developers in agile.</div></div>
+          </div>
+          <div class="hitl-panel anim">
+            <h3>Humans in the loop</h3>
+            <div class="hitl-item anim"><span class="dot"></span>BRD review and sign-off</div>
+            <div class="hitl-item anim"><span class="dot"></span>UI review and sign-off</div>
+            <div class="hitl-item anim"><span class="dot"></span>Code review in version control</div>
+            <div class="hitl-item anim"><span class="dot"></span>Prompt audit</div>
+            <div class="hitl-item anim"><span class="dot"></span>QA testing</div>
+            <div class="hitl-item anim"><span class="dot"></span>Final UAT sign-off</div>
+          </div>
+        </div>
+        <div class="footer-brand"><span>RustyStick Technologies</span><span>04 / Enterprise Trust</span></div>
+      </section>
+
+      <!-- SCENE 05 -->
+      <section class="scene" data-scene="05">
+        <div>
+          <div class="eyebrow anim">04 / Proof of Repeatability</div>
+          <h2 class="anim">Same framework, different processes</h2>
+        </div>
+        <div class="s5-captures">
+          <div class="portal-col anim">
+            <div class="capture-slot">
+              <video preload="auto" src="../footage/clip_03_vendor_portal.mp4" muted loop playsinline onloadeddata="this.parentElement.classList.add('has-video')"></video>
+              <div class="capture-placeholder">
+                <div class="tag">Real Portal Capture — No Mockup</div>
+                <div class="file">footage/clip_03_vendor_portal.mp4</div>
+                <div class="hint">Vendor Onboarding Portal walkthrough (dummy data)</div>
+              </div>
+            </div>
+            <div class="portal-stat">
+              <div><h3>Vendor Onboarding Portal</h3><p>3 months to 6 weeks</p></div>
+              <div class="speed-badge">~2x<span>faster</span></div>
+            </div>
+          </div>
+          <div class="portal-col anim">
+            <div class="capture-slot">
+              <video preload="auto" src="../footage/clip_04_sales_portal.mp4" muted loop playsinline onloadeddata="this.parentElement.classList.add('has-video')"></video>
+              <div class="capture-placeholder">
+                <div class="tag">Real Portal Capture — No Mockup</div>
+                <div class="file">footage/clip_04_sales_portal.mp4</div>
+                <div class="hint">Sales Management Portal walkthrough (dummy data)</div>
+              </div>
+            </div>
+            <div class="portal-stat">
+              <div><h3>Sales Management Portal</h3><p>3 months to 5 weeks</p></div>
+              <div class="speed-badge">~2.5x<span>faster</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="also-bar anim" style="margin-top: 20px;">
+          <div><strong>Also Delivered</strong> &nbsp; Vendor invoicing, order management, employee lifecycle, customer onboarding and more.</div>
+          <div style="font-weight: 800; color: #ffab8e;">Simple Excel-to-App: 2-3x faster (4 weeks)</div>
+        </div>
+      </section>
+
+      <!-- SCENE 06 -->
+      <section class="scene" data-scene="06">
+        <div>
+          <div class="eyebrow anim">05 / Business Value</div>
+          <h2 class="anim">Outcomes at a glance</h2>
+        </div>
+        <div>
+          <div class="s6-grid">
+            <div class="val-card peach anim"><div class="val-big">2-3x</div><div class="val-title">Faster delivery</div><div class="val-sub">2-3 months down to 4-6 weeks</div></div>
+            <div class="val-card sand anim"><div class="val-big">~40%</div><div class="val-title">Lower development cost</div><div class="val-sub">Cost is proportional to timeline</div></div>
+            <div class="val-card sand anim"><div class="val-big">100+</div><div class="val-title">Applications delivered</div><div class="val-sub">By 40+ trained practitioners</div></div>
+            <div class="val-card dark anim"><div class="val-title">No per-user platform fees</div><div class="val-sub">You own it and run it in your environment. Running costs: your hosting and licences only.</div></div>
+          </div>
+          <div class="wedge-banner anim">With low-code, you pay to use the application. With Rustystick, you own it.</div>
+        </div>
+        <div class="footer-brand"><span>RustyStick Technologies</span><span>06 / Business Value</span></div>
+      </section>
+
+      <!-- SCENE 07 -->
+      <section class="scene dark" data-scene="07">
+        <div class="eyebrow anim">RustyStick Technologies</div>
+        <div class="s7-center">
+          <h1 class="anim">Start with one spreadsheet.<br />Be live in 4-6 weeks.</h1>
+          <div class="cta-pill anim">Book a free discovery call</div>
+          <div class="contact-row anim">
+            <span class="accent">adarsh.patel@rustystick.com</span>
+            <span>rustystick.com</span>
+          </div>
+        </div>
+        <div class="footer-brand"><span>AI-Assisted RAD Framework</span><span>07 / Call to Action</span></div>
+      </section>
+
+      <div id="captionBar" class="caption-bar"></div>
+    </div>
+  </div>
+
+  <script>
+    const stage = document.getElementById("stage");
+    const statusPill = document.getElementById("statusPill");
+    const clockLabel = document.getElementById("clockLabel");
+    const captionBar = document.getElementById("captionBar");
+    const sceneButtons = document.getElementById("sceneButtons");
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("clean") === "1") document.body.classList.add("clean-mode");
+    if (params.get("overlay") === "1") document.body.classList.add("overlay-mode");
+
+    let manifest = null;
+    let currentIdx = 0;
+    let playing = false;
+    let activeAudio = null;
+    let timerId = null;
+    let showCaptions = false;
+
+    function scaleStage() {
+      const wrap = stage.parentElement;
+      const scale = wrap.clientWidth / 1920;
+      stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener("resize", scaleStage);
+    scaleStage();
+
+    function showScene(idx) {
+      currentIdx = idx;
+      const allScenes = [...document.querySelectorAll(".scene")];
+      allScenes.forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+        el.querySelectorAll(".anim").forEach((a) => a.classList.remove("in"));
+        el.querySelectorAll("video").forEach((v) => {
+          if (i === idx) {
+            try { v.currentTime = 0; } catch {}
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        });
+      });
+
+      const activeEl = allScenes[idx];
+      if (activeEl) {
+        activeEl.querySelectorAll(".anim").forEach((a, k) => {
+          setTimeout(() => a.classList.add("in"), 90 * k + 60);
+        });
+      }
+
+      [...sceneButtons.children].forEach((b, i) => b.classList.toggle("active", i === idx));
+      if (manifest) {
+        const sc = manifest.scenes[idx];
+        captionBar.textContent = sc.text;
+        clockLabel.textContent = `${sc.startSec.toFixed(1)}s -> ${sc.endSec.toFixed(1)}s / ${manifest.totalDurationSec.toFixed(1)}s`;
+      }
+    }
+
+    function stopPlayback() {
+      playing = false;
+      if (timerId) clearTimeout(timerId);
+      if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+    }
+
+    function playStep(idx) {
+      if (!playing || !manifest || idx >= manifest.scenes.length) {
+        playing = false;
+        return;
+      }
+      showScene(idx);
+      const sc = manifest.scenes[idx];
+      const bufferMs = sc.bufferSec * 1000;
+
+      if (sc.audioFile) {
+        activeAudio = new Audio(`../${sc.audioFile}`);
+        activeAudio.onended = () => {
+          timerId = setTimeout(() => playStep(idx + 1), bufferMs);
+        };
+        activeAudio.onerror = () => {
+          timerId = setTimeout(() => playStep(idx + 1), sc.sceneDurationSec * 1000);
+        };
+        activeAudio.play().catch(() => {
+          timerId = setTimeout(() => playStep(idx + 1), sc.sceneDurationSec * 1000);
+        });
+      } else {
+        timerId = setTimeout(() => playStep(idx + 1), sc.sceneDurationSec * 1000);
+      }
+    }
+
+    document.getElementById("btnPlayAll").onclick = () => {
+      stopPlayback();
+      playing = true;
+      playStep(0);
+    };
+    document.getElementById("btnStop").onclick = stopPlayback;
+    document.getElementById("btnCaptions").onclick = (e) => {
+      showCaptions = !showCaptions;
+      captionBar.classList.toggle("visible", showCaptions);
+      e.target.textContent = `Captions: ${showCaptions ? "ON" : "OFF"}`;
+    };
+    document.getElementById("btnOverlay").onclick = () => document.body.classList.toggle("overlay-mode");
+    document.getElementById("btnClean").onclick = () => document.body.classList.toggle("clean-mode");
+
+    function initManifest(data) {
+      manifest = data;
+      const locked = data.status === "LOCKED_FROM_AI_AUDIO";
+      statusPill.textContent = locked
+        ? `LOCKED (${data.totalDurationSec}s)`
+        : `ESTIMATED (${data.totalDurationSec}s — add AI audio)`;
+      statusPill.classList.toggle("locked", locked);
+
+      data.scenes.forEach((sc, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = `${sc.id}`;
+        btn.title = `${sc.title} (${sc.sceneDurationSec}s)`;
+        btn.onclick = () => { stopPlayback(); showScene(i); };
+        sceneButtons.appendChild(btn);
+      });
+
+      showScene(0);
+    }
+
+    if (window.__EMBEDDED_MANIFEST__) {
+      initManifest(window.__EMBEDDED_MANIFEST__);
+    } else {
+      fetch("../timing_manifest.json")
+        .then((r) => r.json())
+        .then(initManifest)
+        .catch(() => {
+          statusPill.textContent = "SERVE VIA LOCAL HTTP TO LOAD MANIFEST";
+          showScene(0);
+        });
+    }
+  </script>
+</body>
+</html>

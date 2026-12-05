@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vendor Onboarding Portal — Rustystick RAD</title>
+  <style>
+    :root { --forest:#142621; --sand:#F5F2EB; --terracotta:#C85028; --sage:#EBF1EE; --ink:#1A2220; --muted:#5A6562; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", "Segoe UI", sans-serif; background: #F7F6F2; color: var(--ink); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    header { background: var(--forest); color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 19px; font-weight: 800; }
+    .metric-pill { background: var(--terracotta); color: #fff; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 20px 28px 0; }
+    .stat { background: #fff; border-radius: 12px; padding: 16px 20px; border: 1px solid rgba(20,38,33,0.08); }
+    .stat .lbl { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .stat .val { font-size: 28px; font-weight: 800; color: var(--forest); margin-top: 4px; }
+    .board { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 20px 28px; overflow: hidden; }
+    .col { background: var(--sand); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .col-title { font-size: 14px; font-weight: 800; color: var(--forest); display: flex; justify-content: space-between; }
+    .vcard { background: #fff; border-radius: 10px; padding: 16px; border: 1px solid rgba(20,38,33,0.09); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .vcard h3 { font-size: 15px; font-weight: 800; color: var(--forest); }
+    .vcard p { font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
+    .checks { font-size: 12.5px; color: #166534; font-weight: 600; margin-bottom: 10px; }
+    .btn { background: var(--forest); color: #fff; border: none; padding: 7px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn.cta { background: var(--terracotta); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Vendor Onboarding Portal &nbsp;<span style="font-weight:500; opacity:0.7; font-size:13px;">(Dummy Data Sandbox)</span></h1>
+    <span class="metric-pill">Delivered in 6 Weeks • ~2x Faster</span>
+  </header>
+  <div class="stats">
+    <div class="stat"><div class="lbl">Active Vendors</div><div class="val" id="sActive">18</div></div>
+    <div class="stat"><div class="lbl">Pending KYC</div><div class="val" id="sPending">4</div></div>
+    <div class="stat"><div class="lbl">Avg. Onboarding</div><div class="val">3.2 Days</div></div>
+    <div class="stat"><div class="lbl">Audit Coverage</div><div class="val" style="color:#166534;">100%</div></div>
+  </div>
+  <div class="board" id="board"></div>
+  <script>
+    const vendors = [
+      { id: 1, name: "Apex Demo Logistics", cat: "Freight • Tier 1", stage: "kyc", checks: "PAN, GST, Bank Verified" },
+      { id: 2, name: "Northstar Sample Corp", cat: "Packaging • Tier 2", stage: "kyc", checks: "PAN, GST Verified • Bank Pending" },
+      { id: 3, name: "Meridian Test Tech", cat: "IT Hardware • Tier 1", stage: "compliance", checks: "ISO 27001 + NDA Signed" },
+      { id: 4, name: "Crestline Demo Freight", cat: "Cold Chain • Tier 2", stage: "compliance", checks: "Insurance + SLA Approved" },
+      { id: 5, name: "Beacon Sample Materials", cat: "Raw Materials • Tier 1", stage: "live", checks: "ERP Synced • Audit ID #904" },
+      { id: 6, name: "Silveroak Dummy Pack", cat: "Packaging • Tier 1", stage: "live", checks: "ERP Synced • Audit ID #901" }
+    ];
+
+    function render() {
+      const stages = [
+        { key: "kyc", label: "1. KYC & Tax Intake", next: "compliance", btn: "Verify KYC ->" },
+        { key: "compliance", label: "2. Compliance Sign-off", next: "live", btn: "Approve Vendor ->" },
+        { key: "live", label: "3. Onboarded & Governed", next: null, btn: null }
+      ];
+      const board = document.getElementById("board");
+      board.innerHTML = "";
+      stages.forEach((st) => {
+        const items = vendors.filter((v) => v.stage === st.key);
+        const col = document.createElement("div");
+        col.className = "col";
+        col.innerHTML = `<div class="col-title"><span>${st.label}</span><span>${items.length}</span></div>`;
+        items.forEach((v) => {
+          const card = document.createElement("div");
+          card.className = "vcard";
+          card.innerHTML = `<h3>${v.name}</h3><p>${v.cat}</p><div class="checks">&#10003; ${v.checks}</div>`;
+          if (st.next) {
+            const b = document.createElement("button");
+            b.className = st.next === "live" ? "btn cta" : "btn";
+            b.textContent = st.btn;
+            b.dataset.vendorId = v.id;
+            b.onclick = () => { v.stage = st.next; render(); };
+            card.appendChild(b);
+          }
+          col.appendChild(card);
+        });
+        board.appendChild(col);
+      });
+      document.getElementById("sPending").textContent = vendors.filter((v) => v.stage === "kyc").length;
+      document.getElementById("sActive").textContent = 16 + vendors.filter((v) => v.stage === "live").length;
+    }
+    render();
+  </script>
+</body>
+</html>

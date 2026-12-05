@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:03,674
+Critical business processes still run on spreadsheets—because building a proper application
+
+2
+00:00:03,674 --> 00:00:07,348
+takes two to three months. What if you could go from
+
+3
+00:00:07,348 --> 00:00:11,022
+a spreadsheet to a governed enterprise app in just four to
+
+4
+00:00:11,022 --> 00:00:11,690
+six weeks?
+
+5
+00:00:12,290 --> 00:00:17,115
+Across more than a hundred applications—from vendor onboarding and sales management
+
+6
+00:00:17,115 --> 00:00:21,940
+portals to invoicing and employee lifecycles—the same repeatable framework delivers two
+
+7
+00:00:21,940 --> 00:00:25,010
+to three times faster across any process.
+
+8
+00:00:25,610 --> 00:00:29,875
+That means roughly forty percent lower development cost and zero per-user
+
+9
+00:00:29,875 --> 00:00:34,139
+platform fees. With low-code, you pay to use the application. With
+
+10
+00:00:34,139 --> 00:00:35,690
+Rustystick, you own it.
+
+11
+00:00:36,490 --> 00:00:40,197
+Start with one spreadsheet. Be live in four to six weeks.
+
+12
+00:00:40,197 --> 00:00:43,230
+Book a free discovery call at rustystick dot com.

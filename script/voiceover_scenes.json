@@ -1,0 +1,101 @@
+{
+  "project": "Rustystick AI-Assisted RAD Framework — Executive Video (Option B)",
+  "brandColors": {
+    "deepForest": "#142621",
+    "warmSand": "#F5F2EB",
+    "terracotta": "#C85028",
+    "softSage": "#EBF1EE",
+    "inkDark": "#1A2220",
+    "mutedInk": "#5A6562"
+  },
+  "pronunciationNotes": {
+    "RAD": "Written as R-A-D in TTS text for clear articulation; replace with 'rad' if your brand says it as one word.",
+    "acronyms": "B-R-D, U-A-T, Q-A, U-I"
+  },
+  "scenes": [
+    {
+      "id": "01",
+      "slug": "hook",
+      "title": "The Hook — Spreadsheet to Governed App",
+      "audience": "CXO & IT Head",
+      "visualType": "hybrid_capture",
+      "requiredCapture": "footage/clip_01_spreadsheet.mp4",
+      "bufferSec": 0.6,
+      "cutdownIncluded": true,
+      "text": "Critical business processes still run on spreadsheets—because building a proper application takes two to three months. What if you could go from a spreadsheet to a governed enterprise app in just four to six weeks?",
+      "visualNotes": "Open on real Excel workbook capture (clip_01_spreadsheet.mp4), cut cleanly to Deep Forest hero stat card: 4-6 weeks | 100+ applications delivered | 40+ trained practitioners."
+    },
+    {
+      "id": "02",
+      "slug": "challenge",
+      "title": "The Challenge — What Needed to Change",
+      "audience": "CXO & IT Head",
+      "visualType": "motion_cards",
+      "requiredCapture": null,
+      "bufferSec": 0.6,
+      "cutdownIncluded": false,
+      "text": "Spreadsheets create silent enterprise risk: no audit trail, heavy key-person dependency, and months-long IT backlogs. Rustystick's AI-Assisted R-A-D Framework turns that bottleneck into governed, auditable software—in weeks, not months.",
+      "visualNotes": "Before cards (Slow delivery, No audit trail, Key-person dependency) -> terracotta arrows -> After card (Governed application, Full audit and visibility, Live in 4-6 weeks)."
+    },
+    {
+      "id": "03",
+      "slug": "framework",
+      "title": "The Framework — Four Phases, Four Sign-Offs",
+      "audience": "IT Head & CXO",
+      "visualType": "hybrid_capture",
+      "requiredCapture": "footage/clip_02_live_ui.mp4",
+      "bufferSec": 0.7,
+      "cutdownIncluded": false,
+      "text": "It runs on four disciplined phases and four mandatory sign-offs. Days one to four: discovery and an AI-assisted business requirements document. Days five to seven: you see and approve a working live U-I before any build begins. Weeks two to four: scoped development with every change reviewed in version control. And in the final week: Q-A, user acceptance testing, and production release.",
+      "visualNotes": "4-node timeline (Discover -> See it first -> Build -> Launch). During Phase 2 ('See it first'), cut full-frame or framed window to real live UI capture on dummy data (clip_02_live_ui.mp4) with 'UI Sign-off' badge."
+    },
+    {
+      "id": "04",
+      "slug": "enterprise_trust",
+      "title": "Enterprise Trust — Humans in the Loop",
+      "audience": "IT Head (CIO / CTO / CISO)",
+      "visualType": "motion_cards",
+      "requiredCapture": null,
+      "bufferSec": 0.7,
+      "cutdownIncluded": false,
+      "text": "Speed means nothing without enterprise trust. With Rustystick, you own all intellectual property and source code. We build entirely on dummy data—your real data connects only at the end. We use licensed enterprise AI inside your own environment, backed by six human-in-the-loop checkpoints, including prompt audits and code reviews. All delivered by a lean four-person pod instead of an eight-developer agile team.",
+      "visualNotes": "Left 4 trust cards (You own it, Data safety, Enterprise AI, Smaller pod) + Right Soft Sage panel ticking off 6 Humans-in-the-loop gates."
+    },
+    {
+      "id": "05",
+      "slug": "repeatability",
+      "title": "Proof of Repeatability",
+      "audience": "CXO & IT Head",
+      "visualType": "hybrid_capture",
+      "requiredCapture": "footage/clip_03_vendor_portal.mp4, footage/clip_04_sales_portal.mp4",
+      "bufferSec": 0.6,
+      "cutdownIncluded": true,
+      "text": "Across more than a hundred applications—from vendor onboarding and sales management portals to invoicing and employee lifecycles—the same repeatable framework delivers two to three times faster across any process.",
+      "visualNotes": "Cut between real Vendor Onboarding Portal (clip_03) with '3 months -> 6 weeks (~2x faster)' overlay and real Sales Management Portal (clip_04) with '3 months -> 5 weeks (~2.5x faster)' overlay, plus Simple Excel-to-App '2-3x faster' badge."
+    },
+    {
+      "id": "06",
+      "slug": "business_value",
+      "title": "Business Value & The Low-Code Wedge",
+      "audience": "CXO (CEO / CFO / COO)",
+      "visualType": "motion_cards",
+      "requiredCapture": null,
+      "bufferSec": 0.8,
+      "cutdownIncluded": true,
+      "text": "That means roughly forty percent lower development cost and zero per-user platform fees. With low-code, you pay to use the application. With Rustystick, you own it.",
+      "visualNotes": "2x2 outcome cards (2-3x Faster delivery, ~40% Lower development cost, 100+ Applications delivered, No per-user platform fees) -> full-screen statement: 'With low-code, you pay to use the application. With Rustystick, you own it.'"
+    },
+    {
+      "id": "07",
+      "slug": "cta",
+      "title": "Call to Action",
+      "audience": "CXO & IT Head",
+      "visualType": "motion_cards",
+      "requiredCapture": null,
+      "bufferSec": 1.5,
+      "cutdownIncluded": true,
+      "text": "Start with one spreadsheet. Be live in four to six weeks. Book a free discovery call at rustystick dot com.",
+      "visualNotes": "Deep Forest end card: 'Start with one spreadsheet. Be live in 4-6 weeks.' | adarsh.patel@rustystick.com | rustystick.com | Book a free discovery call."
+    }
+  ]
+}

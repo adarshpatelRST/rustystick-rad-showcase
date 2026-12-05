@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sales Management Portal — Rustystick RAD</title>
+  <style>
+    :root { --forest:#142621; --sand:#F5F2EB; --terracotta:#C85028; --sage:#EBF1EE; --ink:#1A2220; --muted:#5A6562; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", "Segoe UI", sans-serif; background: #F7F6F2; color: var(--ink); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    header { background: var(--forest); color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 19px; font-weight: 800; }
+    .metric-pill { background: var(--terracotta); color: #fff; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; }
+    .top-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 20px 28px; }
+    .kpi { background: #fff; border-radius: 12px; padding: 18px 22px; border: 1px solid rgba(20,38,33,0.08); }
+    .kpi .lbl { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi .val { font-size: 32px; font-weight: 800; color: var(--forest); margin-top: 4px; }
+    .content { flex: 1; padding: 0 28px 24px; display: grid; grid-template-columns: 1.5fr 0.9fr; gap: 20px; overflow: hidden; }
+    .panel { background: #fff; border-radius: 14px; padding: 20px 24px; border: 1px solid rgba(20,38,33,0.08); display: flex; flex-direction: column; }
+    .filters { display: flex; gap: 8px; margin-bottom: 14px; }
+    .fbtn { padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(20,38,33,0.12); background: var(--sand); font-weight: 700; font-size: 13px; cursor: pointer; }
+    .fbtn.active { background: var(--forest); color: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; padding: 10px; font-size: 12px; color: var(--muted); text-transform: uppercase; border-bottom: 2px solid var(--sand); }
+    td { padding: 13px 10px; border-bottom: 1px solid #efece6; }
+    .stage-btn { background: var(--sage); color: var(--forest); border: none; padding: 6px 12px; border-radius: 7px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .stage-btn.won { background: #dcfce7; color: #166534; }
+    .bars { display: flex; flex-direction: column; gap: 16px; margin-top: 12px; }
+    .bar-row .meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .track { height: 14px; background: var(--sand); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; background: var(--terracotta); border-radius: 999px; transition: width 0.35s ease; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sales Management Portal &nbsp;<span style="font-weight:500; opacity:0.7; font-size:13px;">(Dummy Data Sandbox)</span></h1>
+    <span class="metric-pill">Delivered in 5 Weeks • ~2.5x Faster</span>
+  </header>
+  <div class="top-cards">
+    <div class="kpi"><div class="lbl">Pipeline Value (Dummy)</div><div class="val" id="kPipe">$1.42M</div></div>
+    <div class="kpi"><div class="lbl">Closed Won</div><div class="val" id="kWon" style="color:#166534;">$480K</div></div>
+    <div class="kpi"><div class="lbl">Quote-to-Approval SLA</div><div class="val">4 Hours</div></div>
+  </div>
+  <div class="content">
+    <div class="panel">
+      <div class="filters">
+        <button class="fbtn active" data-reg="ALL">All Regions</button>
+        <button class="fbtn" data-reg="APAC">APAC</button>
+        <button class="fbtn" data-reg="EMEA">EMEA</button>
+        <button class="fbtn" data-reg="NA">North America</button>
+      </div>
+      <table>
+        <thead><tr><th>Account (Dummy)</th><th>Region</th><th>Rep</th><th>Value</th><th>Stage</th></tr></thead>
+        <tbody id="deals"></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3 style="font-size: 17px; color: var(--forest);">Regional Quota Attainment</h3>
+      <div class="bars">
+        <div class="bar-row"><div class="meta"><span>North America</span><span id="pNA">82%</span></div><div class="track"><div class="fill" id="bNA" style="width:82%;"></div></div></div>
+        <div class="bar-row"><div class="meta"><span>APAC</span><span id="pAPAC">74%</span></div><div class="track"><div class="fill" id="bAPAC" style="width:74%; background:var(--forest);"></div></div></div>
+        <div class="bar-row"><div class="meta"><span>EMEA</span><span id="pEMEA">68%</span></div><div class="track"><div class="fill" id="bEMEA" style="width:68%;"></div></div></div>
+      </div>
+      <div style="margin-top: auto; background: var(--sage); padding: 14px; border-radius: 10px; font-size: 13px; color: var(--forest); font-weight: 600;">
+        &#10003; Every discount &amp; stage change logged with approver timestamp.
+      </div>
+    </div>
+  </div>
+  <script>
+    const deals = [
+      { id: 1, acc: "Horizon Sample Mfg", reg: "NA", rep: "K. Patel", val: 320, stage: "Proposal" },
+      { id: 2, acc: "Atlas Demo Logistics", reg: "APAC", rep: "R. Nair", val: 240, stage: "Negotiation" },
+      { id: 3, acc: "Vanguard Test Retail", reg: "EMEA", rep: "M. Lewis", val: 190, stage: "Proposal" },
+      { id: 4, acc: "Summit Sample Energy", reg: "NA", rep: "K. Patel", val: 480, stage: "Closed Won" },
+      { id: 5, acc: "Kestrel Dummy Foods", reg: "APAC", rep: "R. Nair", val: 190, stage: "Negotiation" }
+    ];
+    let reg = "ALL";
+    function render() {
+      const tbody = document.getElementById("deals");
+      tbody.innerHTML = "";
+      deals.filter((d) => reg === "ALL" || d.reg === reg).forEach((d) => {
+        const tr = document.createElement("tr");
+        const isWon = d.stage === "Closed Won";
+        tr.innerHTML = `<td><strong>${d.acc}</strong></td><td>${d.reg}</td><td>${d.rep}</td><td>$${d.val}K</td><td><button class="stage-btn ${isWon ? "won" : ""}" data-id="${d.id}">${d.stage}</button></td>`;
+        tr.querySelector("button").onclick = () => {
+          d.stage = d.stage === "Proposal" ? "Negotiation" : "Closed Won";
+          render();
+        };
+        tbody.appendChild(tr);
+      });
+      const won = deals.filter((d) => d.stage === "Closed Won").reduce((s, d) => s + d.val, 0);
+      document.getElementById("kWon").textContent = `$${won}K`;
+    }
+    document.querySelectorAll(".fbtn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll(".fbtn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        reg = b.dataset.reg;
+        render();
+      };
+    });
+    render();
+  </script>
+</body>
+</html>
