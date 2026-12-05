@@ -199,8 +199,8 @@
       gap: 14px;
       box-shadow: var(--shadow-sm);
     }
-    .booth-banner strong { color: var(--forest); font-size: 15.5px; display: block; margin-bottom: 2px; }
-    .booth-banner span { color: var(--ink); font-size: 14.5px; }
+    .booth-banner-title { color: var(--forest); font-size: 15.5px; display: block; margin-bottom: 3px; font-weight: 800; }
+    .booth-banner p { color: var(--ink); font-size: 14.5px; margin: 0; }
     .booth-badge {
       background: var(--terracotta);
       color: #fff;
@@ -930,7 +930,7 @@
             </div>
 
             <div class="video-frame">
-              <video id="mainVideo" controls playsinline preload="metadata" src="./output/Rustystick_RAD_Outbound_Cutdown.mp4">
+              <video id="mainVideo" controls playsinline preload="metadata" poster="./assets/video-poster.png" src="./output/Rustystick_RAD_Outbound_Cutdown.mp4">
                 Your browser does not support HTML5 video.
               </video>
             </div>
@@ -941,8 +941,8 @@
 
         <div class="booth-banner" role="note">
           <div>
-            <strong>Want to see a live demo &amp; understand how the RAD process works?</strong>
-            <span>Please talk to a <strong>booth member</strong> — they will walk you through a live demo and show you how it works end to end.</span>
+            <span class="booth-banner-title">Want to see a live demo &amp; understand how the RAD process works?</span>
+            <p>Please talk to a <strong>booth member</strong> — they will walk you through a live demo and show you how it works end to end.</p>
           </div>
           <span class="booth-badge">Live Demo at Booth</span>
         </div>
