@@ -153,57 +153,62 @@
 
     /* Hero */
     .hero {
-      padding: 64px 0 76px;
+      padding: 40px 0 52px;
       background: linear-gradient(180deg, #faf8f4 0%, #ffffff 100%);
       border-bottom: 1px solid var(--border);
     }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 40px;
+      align-items: center;
+    }
     .hero-top {
-      max-width: 820px;
-      margin-bottom: 36px;
+      margin-bottom: 0;
     }
     .hero h1 {
-      font-size: clamp(36px, 4.8vw, 54px);
+      font-size: clamp(32px, 3.6vw, 46px);
       font-weight: 800;
-      line-height: 1.08;
+      line-height: 1.09;
       letter-spacing: -0.03em;
       color: var(--forest);
     }
     .hero-sub {
-      font-size: clamp(17px, 1.8vw, 20px);
+      font-size: 17px;
       color: var(--muted);
-      margin-top: 16px;
-      max-width: 680px;
+      margin-top: 14px;
       line-height: 1.6;
     }
     .hero-ctas {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 28px;
+      margin-top: 24px;
     }
     .booth-banner {
-      margin-top: 20px;
-      background: var(--sand);
-      border: 1px solid var(--border);
+      margin-top: 22px;
+      background: var(--sage);
+      border: 1.5px solid rgba(20, 38, 33, 0.16);
       border-left: 5px solid var(--terracotta);
       border-radius: var(--radius-md);
-      padding: 18px 24px;
+      padding: 16px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+      box-shadow: var(--shadow-sm);
     }
     .booth-banner strong { color: var(--forest); font-size: 15.5px; display: block; margin-bottom: 2px; }
-    .booth-banner span { color: var(--muted); font-size: 14.5px; }
+    .booth-banner span { color: var(--ink); font-size: 14.5px; }
     .booth-badge {
-      background: var(--forest);
+      background: var(--terracotta);
       color: #fff;
       font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 6px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       flex-shrink: 0;
     }
@@ -212,7 +217,7 @@
     .video-theatre {
       background: var(--forest);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 14px;
       box-shadow: var(--shadow-lg);
       color: var(--white);
     }
@@ -221,8 +226,9 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 4px;
     }
     .video-frame {
       position: relative;
@@ -276,33 +282,35 @@
 
     /* Hero KPI Strip */
     .hero-kpi-strip {
-      margin-top: 28px;
-      background: var(--forest);
-      color: var(--white);
+      margin-top: 18px;
+      background: var(--white);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 28px 32px;
+      padding: 20px 28px;
       display: grid;
       grid-template-columns: repeat(3, 1fr) 1.1fr;
-      gap: 24px;
+      gap: 20px;
       align-items: center;
+      box-shadow: var(--shadow-sm);
     }
     .kpi-item .num {
-      font-size: clamp(30px, 3vw, 42px);
+      font-size: clamp(26px, 2.5vw, 34px);
       font-weight: 800;
       line-height: 1;
-      color: var(--white);
+      color: var(--terracotta);
     }
     .kpi-item .lbl {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.74);
-      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 5px;
     }
     .kpi-tagline {
-      border-left: 1px solid rgba(255, 255, 255, 0.18);
-      padding-left: 24px;
-      font-size: 17px;
-      font-weight: 700;
-      color: #ffab8e;
+      border-left: 1px solid var(--border);
+      padding-left: 22px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--forest);
     }
 
     /* Challenge Section */
@@ -853,8 +861,9 @@
     /* Responsive */
     @media (max-width: 960px) {
       .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
       .hero-kpi-strip { grid-template-columns: repeat(2, 1fr); }
-      .kpi-tagline { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 16px; grid-column: 1 / -1; }
+      .kpi-tagline { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 14px; grid-column: 1 / -1; }
       .challenge-grid, .phase-tabs, .value-grid, .faq-list { grid-template-columns: 1fr 1fr; }
       .ba-grid, .phase-stage, .trust-layout, .proof-wrap, .cta-card { grid-template-columns: 1fr; }
       .ba-arrow-col { transform: rotate(90deg); padding: 4px 0; }
@@ -897,41 +906,43 @@
     <!-- HERO + VIDEO THEATRE -->
     <section class="hero">
       <div class="container">
-        <div class="hero-top">
-          <div class="eyebrow">Executive Briefing &bull; AI-Assisted RAD Framework</div>
-          <h1>From spreadsheet to governed enterprise application in 4–6 weeks.</h1>
-          <p class="hero-sub">
-            Faster delivery, ~40% lower development cost, and 100% IP ownership—with enterprise AI inside your environment and zero per-user platform fees.
-          </p>
-          <div class="hero-ctas">
-            <button class="btn btn-primary" data-open-modal>Book Consultation</button>
-            <a class="btn btn-secondary" href="./Rustystick_AI_Assisted_RAD_Framework_Case_Study.pdf" download>Download Case Study</a>
-          </div>
-        </div>
-
-        <div class="video-theatre" id="video-showcase">
-          <div class="theatre-bar">
-            <div style="font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.92);">
-              RAD Framework Overview (45 Seconds)
-            </div>
-            <div style="font-size: 12.5px; font-weight: 600; color: #ffab8e;">
-              4–6 Weeks • Idea to Live App
+        <div class="hero-grid">
+          <div class="hero-top">
+            <div class="eyebrow">Executive Briefing &bull; AI-Assisted RAD</div>
+            <h1>From spreadsheet to governed enterprise application in 4–6 weeks.</h1>
+            <p class="hero-sub">
+              Faster delivery, ~40% lower development cost, and 100% IP ownership—with enterprise AI inside your environment and zero per-user platform fees.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn btn-primary" data-open-modal>Book Consultation</button>
+              <a class="btn btn-secondary" href="./Rustystick_AI_Assisted_RAD_Framework_Case_Study.pdf" download>Download Case Study</a>
             </div>
           </div>
 
-          <div class="video-frame">
-            <video id="mainVideo" controls playsinline preload="metadata" src="./output/Rustystick_RAD_Outbound_Cutdown.mp4">
-              Your browser does not support HTML5 video.
-            </video>
-          </div>
+          <div class="video-theatre" id="video-showcase">
+            <div class="theatre-bar">
+              <div style="font-size: 13.5px; font-weight: 700; color: rgba(255,255,255,0.92);">
+                RAD Framework Overview (45s)
+              </div>
+              <div style="font-size: 12px; font-weight: 700; color: #ffab8e;">
+                4–6 Weeks • Idea to Live App
+              </div>
+            </div>
 
-          <div class="chapters-bar" id="chaptersBar"></div>
+            <div class="video-frame">
+              <video id="mainVideo" controls playsinline preload="metadata" src="./output/Rustystick_RAD_Outbound_Cutdown.mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+
+            <div class="chapters-bar" id="chaptersBar"></div>
+          </div>
         </div>
 
         <div class="booth-banner" role="note">
           <div>
-            <strong>Want to see a live demo &amp; understand how it works?</strong>
-            <span>Please talk to a <strong>booth member</strong> — they will walk you through a live demo and show you how the RAD process works.</span>
+            <strong>Want to see a live demo &amp; understand how the RAD process works?</strong>
+            <span>Please talk to a <strong>booth member</strong> — they will walk you through a live demo and show you how it works end to end.</span>
           </div>
           <span class="booth-badge">Live Demo at Booth</span>
         </div>
@@ -1251,15 +1262,13 @@
           <div>
             <div class="eyebrow" style="color:#ffab8e;">Get Started</div>
             <h2>Start with one spreadsheet. Be live in 4–6 weeks.</h2>
-            <p>To book a consultation, send an email to <strong>adarsh.patel@rustystick.com</strong>. Want to see a live demo and understand the workflow? <strong>Please talk to a booth member</strong>—they will help you with how the RAD process works.</p>
+            <p>Book a consultation for your team, or talk to a <strong>booth member</strong> for a live demo of how the RAD process works.</p>
             <div class="contact-strip">
-              <a href="mailto:adarsh.patel@rustystick.com?subject=RAD%20Consultation%20Request">adarsh.patel@rustystick.com</a>
               <a href="https://rustystick.com" target="_blank" rel="noopener">rustystick.com</a>
             </div>
           </div>
           <div class="cta-actions">
-            <button class="btn btn-primary" style="padding:15px 22px; font-size:15px;" data-open-modal>Book a Consultation</button>
-            <a class="btn btn-outline-light" style="padding:14px 22px;" href="mailto:adarsh.patel@rustystick.com?subject=RAD%20Consultation%20Request">Email adarsh.patel@rustystick.com</a>
+            <button class="btn btn-primary" style="padding:15px 22px; font-size:15px;" data-open-modal>Book Consultation</button>
             <a class="btn btn-outline-light" style="padding:14px 22px;" href="./Rustystick_AI_Assisted_RAD_Framework_Case_Study.pdf" target="_blank" rel="noopener">View Case Study PDF</a>
           </div>
         </div>
