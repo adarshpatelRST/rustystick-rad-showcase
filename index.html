@@ -204,6 +204,32 @@
       gap: 12px;
       margin-top: 26px;
     }
+    .booth-banner {
+      margin-top: 24px;
+      background: var(--sage);
+      border: 1px solid rgba(20, 38, 33, 0.14);
+      border-left: 6px solid var(--terracotta);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .booth-banner strong { color: var(--forest); font-size: 16px; display: block; margin-bottom: 2px; }
+    .booth-banner span { color: var(--ink); font-size: 14.5px; }
+    .booth-badge {
+      background: var(--forest);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
 
     /* Video Theatre */
     .video-theatre {
@@ -915,7 +941,7 @@
 
       <div class="header-actions">
         <a class="btn btn-secondary" href="./Rustystick_AI_Assisted_RAD_Framework_Case_Study.pdf" target="_blank" rel="noopener">Case Study PDF</a>
-        <button class="btn btn-primary" data-open-modal>Book Discovery Call</button>
+        <button class="btn btn-primary" data-open-modal>Book Consultation</button>
       </div>
     </div>
   </header>
@@ -936,30 +962,37 @@
             <span class="pillar-chip">Full Ownership</span>
           </div>
           <div class="hero-ctas">
-            <button class="btn btn-primary" data-open-modal>Book a Free Discovery Call</button>
+            <button class="btn btn-primary" data-open-modal>Book a Consultation</button>
+            <a class="btn btn-secondary" href="mailto:adarsh.patel@rustystick.com?subject=RAD%20Consultation%20Request">Email adarsh.patel@rustystick.com</a>
             <a class="btn btn-secondary" href="./Rustystick_AI_Assisted_RAD_Framework_Case_Study.pdf" download>Download Case Study PDF</a>
           </div>
         </div>
 
         <div class="video-theatre" id="video-showcase">
           <div class="theatre-bar">
-            <div style="font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.9);">
-              Executive Video Walkthrough
+            <div style="font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.92);">
+              RAD Framework Overview (45 Seconds)
             </div>
-            <div class="mode-tabs" role="tablist" aria-label="Video format">
-              <button class="mode-tab active" data-video-mode="full" role="tab" aria-selected="true">Full Showcase (1:50)</button>
-              <button class="mode-tab" data-video-mode="subtitled" role="tab" aria-selected="false">With Subtitles (1:50)</button>
-              <button class="mode-tab" data-video-mode="cutdown" role="tab" aria-selected="false">Quick Overview (0:45)</button>
+            <div style="font-size: 12.5px; font-weight: 600; color: #ffab8e;">
+              4–6 Weeks • Idea to Live App
             </div>
           </div>
 
           <div class="video-frame">
-            <video id="mainVideo" controls playsinline preload="metadata" src="./output/Rustystick_RAD_Executive_Showcase.mp4">
+            <video id="mainVideo" controls playsinline preload="metadata" src="./output/Rustystick_RAD_Outbound_Cutdown.mp4">
               Your browser does not support HTML5 video.
             </video>
           </div>
 
           <div class="chapters-bar" id="chaptersBar"></div>
+        </div>
+
+        <div class="booth-banner" role="note">
+          <div>
+            <strong>Want to see a live demo &amp; understand how it works?</strong>
+            <span>Please talk to a <strong>booth member</strong> — they will walk you through a live demo and show you how the RAD process works.</span>
+          </div>
+          <span class="booth-badge">Live Demo at Booth</span>
         </div>
 
         <div class="hero-kpi-strip">
@@ -1277,16 +1310,16 @@
           <div>
             <div class="eyebrow" style="color:#ffab8e;">Get Started</div>
             <h2>Start with one spreadsheet. Be live in 4–6 weeks.</h2>
-            <p>Bring one operational spreadsheet or backlog workflow to a free discovery call. We will map the 4-week path to a governed, client-owned application.</p>
+            <p>To book a consultation, send an email to <strong>adarsh.patel@rustystick.com</strong>. Want to see a live demo and understand the workflow? <strong>Please talk to a booth member</strong>—they will help you with how the RAD process works.</p>
             <div class="contact-strip">
-              <a href="mailto:adarsh.patel@rustystick.com">adarsh.patel@rustystick.com</a>
+              <a href="mailto:adarsh.patel@rustystick.com?subject=RAD%20Consultation%20Request">adarsh.patel@rustystick.com</a>
               <a href="https://rustystick.com" target="_blank" rel="noopener">rustystick.com</a>
             </div>
           </div>
           <div class="cta-actions">
-            <button class="btn btn-primary" style="padding:15px 22px; font-size:15px;" data-open-modal>Book a Free Discovery Call</button>
+            <button class="btn btn-primary" style="padding:15px 22px; font-size:15px;" data-open-modal>Book a Consultation</button>
+            <a class="btn btn-outline-light" style="padding:14px 22px;" href="mailto:adarsh.patel@rustystick.com?subject=RAD%20Consultation%20Request">Email adarsh.patel@rustystick.com</a>
             <a class="btn btn-outline-light" style="padding:14px 22px;" href="./Rustystick_AI_Assisted_RAD_Framework_Case_Study.pdf" target="_blank" rel="noopener">View Case Study PDF</a>
-            <a class="btn btn-outline-light" style="padding:14px 22px;" href="./output/Rustystick_RAD_Executive_Showcase_Subtitled.mp4" download>Download Executive Video (MP4)</a>
           </div>
         </div>
       </div>
@@ -1300,12 +1333,12 @@
     </div>
   </footer>
 
-  <!-- Discovery Call Modal -->
+  <!-- Consultation Modal -->
   <div class="modal-backdrop" id="callModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
-      <h3 id="modalTitle">Book a Free Discovery Call</h3>
-      <p class="sub">Share the spreadsheet or process you want to modernize. Opens a pre-filled brief to <strong>adarsh.patel@rustystick.com</strong>.</p>
+      <h3 id="modalTitle">Book a Consultation</h3>
+      <p class="sub">Send your consultation request directly to <a href="mailto:adarsh.patel@rustystick.com" style="color:var(--terracotta); font-weight:700;">adarsh.patel@rustystick.com</a>, or talk to a booth member for a live demo of how the RAD process works.</p>
       <form class="form-grid" id="callForm">
         <div class="field">
           <label for="fName">Your Name &amp; Role</label>
@@ -1330,59 +1363,28 @@
           <label for="fNotes">Key Priorities (Optional)</label>
           <textarea id="fNotes" rows="2" placeholder="Audit trail requirements, target go-live window, or environment notes"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Send Discovery Request</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send Email to adarsh.patel@rustystick.com</button>
         <button type="button" class="btn btn-secondary" id="copyBriefBtn" style="width:100%;">Copy Brief to Clipboard</button>
-        <div class="toast" id="copyToast">Discovery brief copied to clipboard.</div>
+        <div class="toast" id="copyToast">Consultation brief copied to clipboard.</div>
       </form>
     </div>
   </div>
 
   <script>
-    // 1. Video Mode & Audio-Derived Chapter Switching (timestamps from timing_manifest.json)
-    const VIDEO_MODES = {
-      full: {
-        src: "./output/Rustystick_RAD_Executive_Showcase.mp4",
-        chapters: [
-          { label: "01 Hook (0:00)", time: 0 },
-          { label: "02 Challenge (0:12)", time: 12.29 },
-          { label: "03 4 Phases (0:28)", time: 28.2 },
-          { label: "04 Enterprise Trust (0:53)", time: 53.04 },
-          { label: "05 Repeatability (1:18)", time: 77.86 },
-          { label: "06 Value & Wedge (1:31)", time: 91.18 },
-          { label: "07 Next Step (1:42)", time: 102.06 }
-        ]
-      },
-      subtitled: {
-        src: "./output/Rustystick_RAD_Executive_Showcase_Subtitled.mp4",
-        chapters: [
-          { label: "01 Hook (0:00)", time: 0 },
-          { label: "02 Challenge (0:12)", time: 12.29 },
-          { label: "03 4 Phases (0:28)", time: 28.2 },
-          { label: "04 Enterprise Trust (0:53)", time: 53.04 },
-          { label: "05 Repeatability (1:18)", time: 77.86 },
-          { label: "06 Value & Wedge (1:31)", time: 91.18 },
-          { label: "07 Next Step (1:42)", time: 102.06 }
-        ]
-      },
-      cutdown: {
-        src: "./output/Rustystick_RAD_Outbound_Cutdown.mp4",
-        chapters: [
-          { label: "01 Hook (0:00)", time: 0 },
-          { label: "02 Repeatability (0:12)", time: 12.29 },
-          { label: "03 Value & Wedge (0:26)", time: 25.61 },
-          { label: "04 Next Step (0:36)", time: 36.49 }
-        ]
-      }
-    };
+    // 1. 45s Overview Video Chapters (timestamps from timing_manifest.json)
+    const CHAPTERS = [
+      { label: "01 Hook (0:00)", time: 0 },
+      { label: "02 Repeatability (0:12)", time: 12.29 },
+      { label: "03 Value & Wedge (0:26)", time: 25.61 },
+      { label: "04 Next Step (0:36)", time: 36.49 }
+    ];
 
     const mainVideo = document.getElementById("mainVideo");
     const chaptersBar = document.getElementById("chaptersBar");
-    let activeModeKey = "full";
 
     function renderChapters() {
-      const chapters = VIDEO_MODES[activeModeKey].chapters;
       chaptersBar.innerHTML = `<span class="chapters-label">Jump to:</span>`;
-      chapters.forEach((ch, idx) => {
+      CHAPTERS.forEach((ch, idx) => {
         const btn = document.createElement("button");
         btn.className = "chapter-btn" + (idx === 0 ? " active" : "");
         btn.textContent = ch.label;
@@ -1397,30 +1399,13 @@
     }
 
     function updateActiveChapter(currentTime) {
-      const chapters = VIDEO_MODES[activeModeKey].chapters;
       let activeIdx = 0;
-      for (let i = 0; i < chapters.length; i++) {
-        if (currentTime + 0.25 >= chapters[i].time) activeIdx = i;
+      for (let i = 0; i < CHAPTERS.length; i++) {
+        if (currentTime + 0.25 >= CHAPTERS[i].time) activeIdx = i;
       }
       const btns = chaptersBar.querySelectorAll(".chapter-btn");
       btns.forEach((b, i) => b.classList.toggle("active", i === activeIdx));
     }
-
-    document.querySelectorAll(".mode-tab").forEach((tab) => {
-      tab.onclick = () => {
-        const mode = tab.dataset.videoMode;
-        if (mode === activeModeKey) return;
-        activeModeKey = mode;
-        document.querySelectorAll(".mode-tab").forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle("active", active);
-          t.setAttribute("aria-selected", String(active));
-        });
-        mainVideo.src = VIDEO_MODES[mode].src;
-        mainVideo.currentTime = 0;
-        renderChapters();
-      };
-    });
 
     mainVideo.addEventListener("timeupdate", () => updateActiveChapter(mainVideo.currentTime));
     renderChapters();
@@ -1563,13 +1548,13 @@
       const company = document.getElementById("fCompany").value.trim() || "Enterprise Team";
       const process = document.getElementById("fProcess").value;
       const notes = document.getElementById("fNotes").value.trim() || "Looking to explore a 4-6 week delivery timeline.";
-      return `Discovery Call Request — RustyStick AI-Assisted RAD Framework\n\nName & Role: ${name}\nCompany: ${company}\nTarget Process: ${process}\nNotes: ${notes}`;
+      return `Consultation Request — RustyStick AI-Assisted RAD Framework\n\nName & Role: ${name}\nCompany: ${company}\nTarget Process: ${process}\nNotes: ${notes}`;
     }
 
     callForm.onsubmit = (e) => {
       e.preventDefault();
       const body = encodeURIComponent(buildBriefText());
-      const subject = encodeURIComponent("Discovery Call Request — AI-Assisted RAD Framework");
+      const subject = encodeURIComponent("Consultation Request — RustyStick AI-Assisted RAD Framework");
       window.location.href = `mailto:adarsh.patel@rustystick.com?subject=${subject}&body=${body}`;
     };
 
