@@ -1291,29 +1291,37 @@
   <div class="modal-backdrop" id="callModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <button class="modal-close" id="closeModal" aria-label="Close modal">&times;</button>
-      <h3 id="modalTitle">Book a Consultation</h3>
-      <p class="sub">Enter your details to send a consultation request to <strong>adarsh.patel@rustystick.com</strong>, or talk to a booth member for a live demo.</p>
-      <form class="form-grid" id="callForm">
-        <div class="field">
-          <label for="fName">Name</label>
-          <input id="fName" type="text" placeholder="e.g., Priya Nair" required />
-        </div>
-        <div class="field">
-          <label for="fRole">Role</label>
-          <input id="fRole" type="text" placeholder="e.g., CEO, CFO, CIO, VP Operations" required />
-        </div>
-        <div class="field">
-          <label for="fEmail">Email Address</label>
-          <input id="fEmail" type="email" placeholder="e.g., priya.nair@company.com" required />
-        </div>
-        <div class="field">
-          <label for="fCompany">Company Name</label>
-          <input id="fCompany" type="text" placeholder="e.g., Acme Logistics" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Book Consultation</button>
-        <button type="button" class="btn btn-secondary" id="copyBriefBtn" style="width:100%;">Copy Details</button>
-        <div class="toast" id="copyToast">Consultation details copied to clipboard.</div>
-      </form>
+      <div id="callFormWrap">
+        <h3 id="modalTitle">Book a Consultation</h3>
+        <p class="sub">Enter your details below to send your request directly to <strong>contact@rustystick.com</strong>, or talk to a booth member for a live demo.</p>
+        <form class="form-grid" id="callForm">
+          <div class="field">
+            <label for="fName">Name</label>
+            <input id="fName" name="name" type="text" placeholder="e.g., Priya Nair" required />
+          </div>
+          <div class="field">
+            <label for="fRole">Role</label>
+            <input id="fRole" name="role" type="text" placeholder="e.g., CEO, CFO, CIO, VP Operations" required />
+          </div>
+          <div class="field">
+            <label for="fEmail">Email Address</label>
+            <input id="fEmail" name="email" type="email" placeholder="e.g., priya.nair@company.com" required />
+          </div>
+          <div class="field">
+            <label for="fCompany">Company Name</label>
+            <input id="fCompany" name="company" type="text" placeholder="e.g., Acme Logistics" required />
+          </div>
+          <button type="submit" class="btn btn-primary" id="submitCallBtn" style="width:100%;">Book Consultation</button>
+          <button type="button" class="btn btn-secondary" id="copyBriefBtn" style="width:100%;">Copy Details</button>
+          <div class="toast" id="copyToast">Consultation details copied to clipboard.</div>
+        </form>
+      </div>
+      <div id="callSuccess" style="display:none; text-align:center; padding:12px 4px;">
+        <div style="width:52px; height:52px; border-radius:50%; background:var(--sage); color:#166534; font-size:26px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px;">&#10003;</div>
+        <h3 style="font-size:24px; color:var(--forest);">Consultation Request Sent</h3>
+        <p class="sub" id="successMsg" style="margin:10px 0 22px;">Thank you. Your details have been sent to <strong>contact@rustystick.com</strong> and our team will reach out shortly.</p>
+        <button type="button" class="btn btn-primary" id="doneModalBtn" style="width:100%;">Done</button>
+      </div>
     </div>
   </div>
 
@@ -1476,42 +1484,100 @@
       };
     });
 
-    // 4. Discovery Call Modal
+    // 4. Consultation Modal (Background Email Submission via FormSubmit)
     const callModal = document.getElementById("callModal");
     const closeModal = document.getElementById("closeModal");
     const callForm = document.getElementById("callForm");
+    const callFormWrap = document.getElementById("callFormWrap");
+    const callSuccess = document.getElementById("callSuccess");
+    const submitCallBtn = document.getElementById("submitCallBtn");
+    const doneModalBtn = document.getElementById("doneModalBtn");
     const copyBriefBtn = document.getElementById("copyBriefBtn");
     const copyToast = document.getElementById("copyToast");
 
+    function resetModal() {
+      callFormWrap.style.display = "block";
+      callSuccess.style.display = "none";
+      submitCallBtn.disabled = false;
+      submitCallBtn.textContent = "Book Consultation";
+      copyToast.classList.remove("show");
+      copyToast.style.color = "#166534";
+    }
+
     document.querySelectorAll("[data-open-modal]").forEach((btn) => {
-      btn.onclick = () => callModal.classList.add("open");
+      btn.onclick = () => { resetModal(); callModal.classList.add("open"); };
     });
     closeModal.onclick = () => callModal.classList.remove("open");
+    doneModalBtn.onclick = () => { callForm.reset(); callModal.classList.remove("open"); };
     callModal.onclick = (e) => { if (e.target === callModal) callModal.classList.remove("open"); };
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") callModal.classList.remove("open"); });
 
-    function buildBriefText() {
-      const name = document.getElementById("fName").value.trim() || "Executive Stakeholder";
-      const role = document.getElementById("fRole").value.trim() || "CXO / IT Leader";
-      const email = document.getElementById("fEmail").value.trim() || "Not provided";
-      const company = document.getElementById("fCompany").value.trim() || "Enterprise Team";
-      return `Consultation Request — RustyStick AI-Assisted RAD Framework\n\nName: ${name}\nRole: ${role}\nEmail Address: ${email}\nCompany Name: ${company}`;
+    function getFormValues() {
+      return {
+        name: document.getElementById("fName").value.trim(),
+        role: document.getElementById("fRole").value.trim(),
+        email: document.getElementById("fEmail").value.trim(),
+        company: document.getElementById("fCompany").value.trim(),
+      };
     }
 
-    callForm.onsubmit = (e) => {
+    function buildBriefText() {
+      const v = getFormValues();
+      return `Consultation Request — RustyStick AI-Assisted RAD Framework\n\nName: ${v.name || "Not provided"}\nRole: ${v.role || "Not provided"}\nEmail Address: ${v.email || "Not provided"}\nCompany Name: ${v.company || "Not provided"}`;
+    }
+
+    callForm.onsubmit = async (e) => {
       e.preventDefault();
-      const body = encodeURIComponent(buildBriefText());
-      const subject = encodeURIComponent("Consultation Request — RustyStick AI-Assisted RAD Framework");
-      window.location.href = `mailto:adarsh.patel@rustystick.com?subject=${subject}&body=${body}`;
+      const v = getFormValues();
+      submitCallBtn.disabled = true;
+      submitCallBtn.textContent = "Sending...";
+      copyToast.classList.remove("show");
+
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/contact@rustystick.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+          },
+          body: JSON.stringify({
+            name: v.name,
+            role: v.role,
+            email: v.email,
+            company: v.company,
+            _subject: `RAD Consultation Request — ${v.company} (${v.name})`,
+            _replyto: v.email,
+            _template: "table",
+            _captcha: "false",
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === "false") {
+          throw new Error(data.message || "Submission failed");
+        }
+        document.getElementById("successMsg").innerHTML =
+          `Thank you, <strong>${v.name.replace(/[<>&]/g, "")}</strong>. Your details have been sent to <strong>contact@rustystick.com</strong> and our team will reach out shortly.`;
+        callFormWrap.style.display = "none";
+        callSuccess.style.display = "block";
+      } catch {
+        submitCallBtn.disabled = false;
+        submitCallBtn.textContent = "Book Consultation";
+        copyToast.style.color = "#a4262c";
+        copyToast.textContent = "Could not submit online right now. Use Copy Details below or speak to a booth member.";
+        copyToast.classList.add("show");
+      }
     };
 
     copyBriefBtn.onclick = async () => {
       try {
         await navigator.clipboard.writeText(buildBriefText());
+        copyToast.style.color = "#166534";
+        copyToast.textContent = "Consultation details copied to clipboard.";
         copyToast.classList.add("show");
         setTimeout(() => copyToast.classList.remove("show"), 3000);
       } catch {
-        copyToast.textContent = "Please select and send via email to adarsh.patel@rustystick.com";
+        copyToast.style.color = "#a4262c";
+        copyToast.textContent = "Please send your details to contact@rustystick.com";
         copyToast.classList.add("show");
       }
     };
